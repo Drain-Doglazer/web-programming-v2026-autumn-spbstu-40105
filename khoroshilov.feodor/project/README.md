@@ -11,6 +11,7 @@
 ## Быстрый старт
 
 ```bash
+cd khoroshilov.feodor/project
 npm install   # установит зависимости корня, клиента и сервера (npm workspaces)
 npm run dev   # запустит API-сервер и клиент одновременно
 ```
@@ -38,7 +39,7 @@ npm run generate:images  # перегенерировать SVG-иллюстра
 ## Структура проекта
 
 ```
-gadget-hub/
+khoroshilov.feodor/project/
 ├── client/                  # фронтенд (React + TS + Vite)
 │   ├── public/
 │   │   ├── fonts/           # локальный шрифт Rubik (woff2)
