@@ -1,0 +1,283 @@
+.cart {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.notice {
+  padding: 12px 16px;
+  border: 1px solid #f5dfc4;
+  border-radius: 10px;
+  background-color: #fdf1e4;
+  color: #8c4a0f;
+  font-size: 14px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.emptyIcon {
+  color: var(--color-text-secondary);
+}
+
+.emptyText {
+  max-width: 460px;
+  color: var(--color-text-secondary);
+  font-size: 16px;
+}
+
+.emptyButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.success {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  border: 1px solid rgba(22, 133, 91, 0.35);
+  border-radius: var(--radius-card);
+  background-color: rgba(22, 133, 91, 0.07);
+}
+
+.successIcon {
+  flex-shrink: 0;
+  color: var(--color-success);
+}
+
+.successText {
+  flex: 1;
+  min-width: 240px;
+}
+
+.successTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.successDetails {
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.successButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.listCard {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.selectAll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.removeSelected {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-error);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.removeSelected:hover:not(:disabled) {
+  background-color: var(--color-error-soft);
+}
+
+.removeSelected:disabled {
+  color: var(--color-border-strong);
+  cursor: not-allowed;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 20px 96px minmax(0, 1fr) 110px 132px 110px 40px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.rowImage {
+  width: 96px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.rowInfo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rowName {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowMeta {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.rowUnit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowUnitPrice {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rowUnitLabel {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.rowTotal {
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rowRemove {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  place-items: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.rowRemove:hover {
+  background-color: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.totals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.totalsCount {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.totalsSum {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirmTitle {
+  padding-right: 32px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.confirmText {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.confirmButtons {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+@media (max-width: 1100px) {
+  .row {
+    grid-template-columns: 20px 72px minmax(0, 1fr) 132px 40px;
+  }
+
+  .rowImage {
+    width: 72px;
+    height: 54px;
+  }
+
+  .rowUnit,
+  .rowTotal {
+    display: none;
+  }
+}

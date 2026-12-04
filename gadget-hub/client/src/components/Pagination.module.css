@@ -1,0 +1,47 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pageButton {
+  display: grid;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  place-items: center;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.pageButton:hover:not(:disabled):not(.current) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pageButton:disabled {
+  color: var(--color-border-strong);
+  cursor: not-allowed;
+}
+
+.current {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: #ffffff;
+  cursor: default;
+}
+
+.ellipsis {
+  padding: 0 4px;
+  color: var(--color-text-secondary);
+}

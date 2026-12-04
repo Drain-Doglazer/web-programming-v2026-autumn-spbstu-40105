@@ -1,0 +1,32 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  position: relative;
+  display: inline-flex;
+}
+
+.row {
+  display: inline-flex;
+  gap: 1px;
+  color: #cbd2de;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  gap: 1px;
+  overflow: hidden;
+  color: #f0a020;
+  white-space: nowrap;
+}
+
+.value {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}

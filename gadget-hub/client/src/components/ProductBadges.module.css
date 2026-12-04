@@ -1,0 +1,22 @@
+.root {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+.new {
+  background-color: var(--color-accent);
+}
+
+.hit {
+  background-color: #ec7a1e;
+}
