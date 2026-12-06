@@ -1,7 +1,7 @@
-import { X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import {X} from 'lucide-react';
+import {useEffect, useRef} from 'react';
+import type {ReactNode} from 'react';
+import {createPortal} from 'react-dom';
 import styles from './Modal.module.css';
 
 const FOCUSABLE_SELECTOR =
@@ -15,25 +15,35 @@ interface ModalProps {
   returnFocusTo?: HTMLElement | null;
 }
 
-export function Modal({ onClose, ariaLabel, children, size = 'md', returnFocusTo }: ModalProps) {
+export function Modal({
+  onClose,
+  ariaLabel,
+  children,
+  size = 'md',
+  returnFocusTo,
+}: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef(returnFocusTo);
   returnFocusRef.current = returnFocusTo;
 
   useEffect(() => {
     const previousActive =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const dialog = dialogRef.current;
     const getFocusable = () =>
-      Array.from(dialog?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []).filter(
-        (el) => el.offsetParent !== null,
-      );
+      Array.from(
+        dialog?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? [],
+      ).filter((el) => el.offsetParent !== null);
 
     const initial =
-      dialog?.querySelector<HTMLElement>('[data-autofocus]') ?? getFocusable()[0] ?? dialog;
+      dialog?.querySelector<HTMLElement>('[data-autofocus]') ??
+      getFocusable()[0] ??
+      dialog;
     initial?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -42,7 +52,9 @@ export function Modal({ onClose, ariaLabel, children, size = 'md', returnFocusTo
         onClose();
         return;
       }
-      if (event.key !== 'Tab' || !dialog) return;
+      if (event.key !== 'Tab' || !dialog) {
+        return;
+      }
       const list = getFocusable();
       if (list.length === 0) {
         event.preventDefault();
@@ -55,7 +67,10 @@ export function Modal({ onClose, ariaLabel, children, size = 'md', returnFocusTo
       if (event.shiftKey && (active === first || !dialog.contains(active))) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+      } else if (
+        !event.shiftKey &&
+        (active === last || !dialog.contains(active))
+      ) {
         event.preventDefault();
         first.focus();
       }
@@ -74,7 +89,9 @@ export function Modal({ onClose, ariaLabel, children, size = 'md', returnFocusTo
     <div
       className={styles.backdrop}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
       }}
     >
       <div

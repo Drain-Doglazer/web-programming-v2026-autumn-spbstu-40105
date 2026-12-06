@@ -1,14 +1,14 @@
-import { CheckCircle2, ShoppingCart, Trash2 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
-import { useProducts } from '../hooks/useProducts';
-import type { CartItem, Order, Product } from '../types';
-import { formatPrice, plural } from '../utils/format';
-import { CartControls } from './CartControls';
-import { CheckoutForm } from './CheckoutForm';
-import { Modal } from './Modal';
-import { ErrorView, PageSpinner } from './StatusView';
+import {CheckCircle2, ShoppingCart, Trash2} from 'lucide-react';
+import {useEffect, useMemo, useState} from 'react';
+import {Link} from 'react-router-dom';
+import {useCart} from '../context/CartContext';
+import {useProducts} from '../hooks/useProducts';
+import type {CartItem, Order, Product} from '../types';
+import {formatPrice, plural} from '../utils/format';
+import {CartControls} from './CartControls';
+import {CheckoutForm} from './CheckoutForm';
+import {Modal} from './Modal';
+import {ErrorView, PageSpinner} from './StatusView';
 import styles from './CartTab.module.css';
 
 interface CartEntry {
@@ -16,28 +16,34 @@ interface CartEntry {
   product: Product;
 }
 
-export function CartTab({ goToOrders }: { goToOrders: () => void }) {
-  const { items, removeMany } = useCart();
-  const { products, loading, error, retry } = useProducts();
+export function CartTab({goToOrders}: {goToOrders: () => void}) {
+  const {items, removeMany} = useCart();
+  const {products, loading, error, retry} = useProducts();
   const [deselected, setDeselected] = useState<ReadonlySet<string>>(new Set());
   const [confirmIds, setConfirmIds] = useState<string[] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [successOrder, setSuccessOrder] = useState<Order | null>(null);
 
   const entries = useMemo<CartEntry[]>(() => {
-    if (!products) return [];
+    if (!products) {
+      return [];
+    }
     const byId = new Map(products.map((p) => [p.id, p]));
     return items.flatMap((item) => {
       const product = byId.get(item.productId);
-      return product ? [{ item, product }] : [];
+      return product ? [{item, product}] : [];
     });
   }, [items, products]);
 
   // Убираем из корзины товары, которых больше нет в каталоге
   useEffect(() => {
-    if (!products) return;
+    if (!products) {
+      return;
+    }
     const known = new Set(products.map((p) => p.id));
-    const missing = items.filter((item) => !known.has(item.productId)).map((i) => i.productId);
+    const missing = items
+      .filter((item) => !known.has(item.productId))
+      .map((i) => i.productId);
     if (missing.length > 0) {
       removeMany(missing);
       setNotice('Часть товаров из корзины больше недоступна и была удалена.');
@@ -57,12 +63,16 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
   const toggle = (id: string) =>
     setDeselected((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
       return next;
     });
 
-  const allSelected = entries.length > 0 && entries.every((e) => isSelected(e.item.productId));
+  const allSelected =
+    entries.length > 0 && entries.every((e) => isSelected(e.item.productId));
   const toggleAll = () => {
     if (allSelected) {
       setDeselected(new Set(entries.map((e) => e.item.productId)));
@@ -72,7 +82,10 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
   };
 
   const selectedEntries = entries.filter((e) => isSelected(e.item.productId));
-  const totalCount = selectedEntries.reduce((sum, e) => sum + e.item.quantity, 0);
+  const totalCount = selectedEntries.reduce(
+    (sum, e) => sum + e.item.quantity,
+    0,
+  );
   const totalPrice = selectedEntries.reduce(
     (sum, e) => sum + e.item.quantity * e.product.price,
     0,
@@ -83,21 +96,30 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
     setSuccessOrder(order);
   };
 
-  if (loading) return <PageSpinner label="Загружаем корзину…" />;
-  if (error) return <ErrorView message={error} onRetry={retry} />;
+  if (loading) {
+    return <PageSpinner label="Загружаем корзину…" />;
+  }
+  if (error) {
+    return <ErrorView message={error} onRetry={retry} />;
+  }
 
   if (entries.length === 0 && !successOrder) {
     return (
       <div className={styles.empty}>
-        <ShoppingCart size={44} aria-hidden="true" className={styles.emptyIcon} />
-        <p className={styles.emptyText}>
-          Ознакомьтесь с новинками и хитами на главной или найдите нужное в каталоге
+        <ShoppingCart
+          size={44}
+          aria-hidden="true"
+          className={styles['empty-icon']}
+        />
+        <p className={styles['empty-text']}>
+          Ознакомьтесь с новинками и хитами на главной или найдите нужное в
+          каталоге
         </p>
-        <div className={styles.emptyButtons}>
-          <Link to="/catalog" className="btn btn--primary">
+        <div className={styles['empty-buttons']}>
+          <Link to="/catalog" className="btn btn-primary">
             Перейти в каталог
           </Link>
-          <Link to="/" className="btn btn--secondary">
+          <Link to="/" className="btn btn-secondary">
             На главную
           </Link>
         </div>
@@ -121,19 +143,29 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
 
       {successOrder && (
         <div className={styles.success} role="status">
-          <CheckCircle2 size={40} aria-hidden="true" className={styles.successIcon} />
-          <div className={styles.successText}>
-            <h2 className={styles.successTitle}>Спасибо, ваш заказ успешно оформлен</h2>
-            <p className={styles.successDetails}>
-              Заказ {successOrder.id} на сумму {formatPrice(successOrder.total)} сохранён в истории
-              заказов.
+          <CheckCircle2
+            size={40}
+            aria-hidden="true"
+            className={styles['success-icon']}
+          />
+          <div className={styles['success-text']}>
+            <h2 className={styles['success-title']}>
+              Спасибо, ваш заказ успешно оформлен
+            </h2>
+            <p className={styles['success-details']}>
+              Заказ {successOrder.id} на сумму {formatPrice(successOrder.total)}{' '}
+              сохранён в истории заказов.
             </p>
           </div>
-          <div className={styles.successButtons}>
-            <button type="button" className="btn btn--primary" onClick={goToOrders}>
+          <div className={styles['success-buttons']}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={goToOrders}
+            >
               К истории заказов
             </button>
-            <Link to="/catalog" className="btn btn--secondary">
+            <Link to="/catalog" className="btn btn-secondary">
               Продолжить покупки
             </Link>
           </div>
@@ -142,16 +174,22 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
 
       {entries.length > 0 && (
         <>
-          <div className={styles.listCard}>
-            <div className={styles.listHead}>
-              <label className={styles.selectAll}>
-                <input type="checkbox" checked={allSelected} onChange={toggleAll} />
+          <div className={styles['list-card']}>
+            <div className={styles['list-head']}>
+              <label className={styles['select-all']}>
+                <input
+                  type="checkbox"
+                  checked={allSelected}
+                  onChange={toggleAll}
+                />
                 <span>Выбрать все</span>
               </label>
               <button
                 type="button"
-                className={styles.removeSelected}
-                onClick={() => setConfirmIds(selectedEntries.map((e) => e.item.productId))}
+                className={styles['remove-selected']}
+                onClick={() =>
+                  setConfirmIds(selectedEntries.map((e) => e.item.productId))
+                }
                 disabled={selectedEntries.length === 0}
               >
                 <Trash2 size={16} aria-hidden="true" />
@@ -159,7 +197,7 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
               </button>
             </div>
             <ul className={styles.list}>
-              {entries.map(({ item, product }) => (
+              {entries.map(({item, product}) => (
                 <li key={item.productId} className={styles.row}>
                   <input
                     type="checkbox"
@@ -171,27 +209,29 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
                   <img
                     src={product.image}
                     alt={product.name}
-                    className={styles.rowImage}
+                    className={styles['row-image']}
                     width={600}
                     height={450}
                   />
-                  <div className={styles.rowInfo}>
-                    <span className={styles.rowName}>{product.name}</span>
-                    <span className={styles.rowMeta}>
+                  <div className={styles['row-info']}>
+                    <span className={styles['row-name']}>{product.name}</span>
+                    <span className={styles['row-meta']}>
                       {product.category} · {product.color}
                     </span>
                   </div>
-                  <div className={styles.rowUnit}>
-                    <span className={styles.rowUnitPrice}>{formatPrice(product.price)}</span>
-                    <span className={styles.rowUnitLabel}>за шт.</span>
+                  <div className={styles['row-unit']}>
+                    <span className={styles['row-unit-price']}>
+                      {formatPrice(product.price)}
+                    </span>
+                    <span className={styles['row-unit-label']}>за шт.</span>
                   </div>
                   <CartControls productId={item.productId} />
-                  <span className={styles.rowTotal}>
+                  <span className={styles['row-total']}>
                     {formatPrice(product.price * item.quantity)}
                   </span>
                   <button
                     type="button"
-                    className={styles.rowRemove}
+                    className={styles['row-remove']}
                     onClick={() => setConfirmIds([item.productId])}
                     aria-label={`Удалить «${product.name}» из корзины`}
                   >
@@ -201,10 +241,13 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
               ))}
             </ul>
             <div className={styles.totals}>
-              <span className={styles.totalsCount}>
-                Выбрано {totalCount} {plural(totalCount, ['товар', 'товара', 'товаров'])}
+              <span className={styles['totals-count']}>
+                Выбрано {totalCount}{' '}
+                {plural(totalCount, ['товар', 'товара', 'товаров'])}
               </span>
-              <span className={styles.totalsSum}>Итого: {formatPrice(totalPrice)}</span>
+              <span className={styles['totals-sum']}>
+                Итого: {formatPrice(totalPrice)}
+              </span>
             </div>
           </div>
 
@@ -219,18 +262,23 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
       )}
 
       {confirmIds && (
-        <Modal ariaLabel="Подтверждение удаления" onClose={() => setConfirmIds(null)}>
+        <Modal
+          ariaLabel="Подтверждение удаления"
+          onClose={() => setConfirmIds(null)}
+        >
           <div className={styles.confirm}>
-            <h2 className={styles.confirmTitle}>Вы уверены, что хотите удалить?</h2>
-            <p className={styles.confirmText}>
+            <h2 className={styles['confirm-title']}>
+              Вы уверены, что хотите удалить?
+            </h2>
+            <p className={styles['confirm-text']}>
               {confirmNames.length <= 1
                 ? `Товар «${confirmNames[0] ?? ''}» будет удалён из корзины.`
                 : `Из корзины будут удалены выбранные товары (${confirmNames.length} шт.).`}
             </p>
-            <div className={styles.confirmButtons}>
+            <div className={styles['confirm-buttons']}>
               <button
                 type="button"
-                className="btn btn--danger"
+                className="btn btn-danger"
                 onClick={() => {
                   removeMany(confirmIds);
                   setConfirmIds(null);
@@ -240,7 +288,7 @@ export function CartTab({ goToOrders }: { goToOrders: () => void }) {
               </button>
               <button
                 type="button"
-                className="btn btn--secondary"
+                className="btn btn-secondary"
                 onClick={() => setConfirmIds(null)}
                 data-autofocus
               >

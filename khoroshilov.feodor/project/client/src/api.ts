@@ -1,4 +1,4 @@
-import type { Order, OrderPayload, Product, User } from './types';
+import type {Order, OrderPayload, Product, User} from './types';
 
 export class ApiError extends Error {
   status: number;
@@ -14,18 +14,26 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(path, {
-      headers: { 'Content-Type': 'application/json' },
+      headers: {'Content-Type': 'application/json'},
       ...init,
     });
   } catch {
-    throw new ApiError(0, 'Не удалось связаться с сервером. Проверьте подключение и повторите попытку.');
+    throw new ApiError(
+      0,
+      'Не удалось связаться с сервером. Проверьте подключение и повторите попытку.',
+    );
   }
 
   if (!response.ok) {
     let message = `Ошибка сервера (${response.status}). Попробуйте позже.`;
     try {
       const data: unknown = await response.json();
-      if (data && typeof data === 'object' && 'message' in data && typeof data.message === 'string') {
+      if (
+        data &&
+        typeof data === 'object' &&
+        'message' in data &&
+        typeof data.message === 'string'
+      ) {
         message = data.message;
       }
     } catch {
@@ -42,16 +50,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   login(username: string, password: string) {
-    return request<{ user: User }>('/api/login', {
+    return request<{user: User}>('/api/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({username, password}),
     });
   },
   logout() {
-    return request<void>('/api/logout', { method: 'POST' });
+    return request<void>('/api/logout', {method: 'POST'});
   },
   me() {
-    return request<{ user: User }>('/api/auth/me');
+    return request<{user: User}>('/api/auth/me');
   },
   goods() {
     return request<Product[]>('/api/goods');

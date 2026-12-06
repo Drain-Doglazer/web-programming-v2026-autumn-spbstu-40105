@@ -1,7 +1,7 @@
-import { Router } from 'express';
-import { readJson } from '../lib/data.js';
+import {Router as createRouter} from 'express';
+import {readJson} from '../lib/data.js';
 
-export const goodsRouter = Router();
+export const goodsRouter = createRouter();
 
 goodsRouter.get('/', async (req, res, next) => {
   try {

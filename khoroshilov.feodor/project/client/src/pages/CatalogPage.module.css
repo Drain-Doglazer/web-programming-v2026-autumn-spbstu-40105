@@ -44,24 +44,24 @@
   gap: 16px;
 }
 
-.sortField {
+.sort-field {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.sortLabel {
+.sort-label {
   color: var(--color-text-secondary);
   font-size: 15px;
 }
 
-.sortSelect {
+.sort-select {
   width: 190px;
   padding: 9px 36px 9px 12px;
   font-size: 15px;
 }
 
-.dirButton {
+.dir-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -79,16 +79,16 @@
     background-color 0.15s ease;
 }
 
-.dirButton:hover {
+.dir-button:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
-.dirButton:active {
+.dir-button:active {
   background-color: var(--color-accent-soft);
 }
 
-.dirButton svg {
+.dir-button svg {
   color: var(--color-accent);
 }
 
@@ -110,16 +110,16 @@
   text-align: center;
 }
 
-.emptyIcon {
+.empty-icon {
   color: var(--color-text-secondary);
 }
 
-.emptyText {
+.empty-text {
   color: var(--color-text-secondary);
   font-size: 16px;
 }
 
-@media (max-width: 1100px) {
+@media (width <= 1100px) {
   .layout {
     grid-template-columns: 1fr;
   }

@@ -1,8 +1,8 @@
-import { Zap } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import {Zap} from 'lucide-react';
+import {Link} from 'react-router-dom';
 import styles from './Logo.module.css';
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({light = false}: {light?: boolean}) {
   return (
     <Link
       to="/"

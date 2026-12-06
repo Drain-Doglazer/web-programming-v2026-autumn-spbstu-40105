@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { Logo } from './Logo';
+import {Link} from 'react-router-dom';
+import {Logo} from './Logo';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -10,8 +10,8 @@ export function Footer() {
           <div className={styles.brand}>
             <Logo light />
             <p className={styles.tagline}>
-              Магазин гаджетов с доставкой в день заказа. Оригинальная техника и гарантия до 24
-              месяцев.
+              Магазин гаджетов с доставкой в день заказа. Оригинальная техника и
+              гарантия до 24 месяцев.
             </p>
           </div>
           <nav className={styles.column} aria-label="Навигация в подвале">
@@ -40,10 +40,20 @@ export function Footer() {
           </div>
           <div className={styles.column}>
             <h2 className={styles.heading}>Мы в соцсетях</h2>
-            <a className={styles.link} href="https://t.me" target="_blank" rel="noreferrer">
+            <a
+              className={styles.link}
+              href="https://t.me"
+              target="_blank"
+              rel="noreferrer"
+            >
               Telegram
             </a>
-            <a className={styles.link} href="https://vk.com" target="_blank" rel="noreferrer">
+            <a
+              className={styles.link}
+              href="https://vk.com"
+              target="_blank"
+              rel="noreferrer"
+            >
               ВКонтакте
             </a>
             <a

@@ -15,7 +15,10 @@ export function formatPrice(value: number): string {
 }
 
 export function formatRating(value: number): string {
-  return value.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return value.toLocaleString('ru-RU', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
 }
 
 export function formatDate(iso: string): string {
@@ -26,7 +29,11 @@ export function formatDate(iso: string): string {
 export function plural(n: number, forms: [string, string, string]): string {
   const n10 = n % 10;
   const n100 = n % 100;
-  if (n10 === 1 && n100 !== 11) return forms[0];
-  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return forms[1];
+  if (n10 === 1 && n100 !== 11) {
+    return forms[0];
+  }
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) {
+    return forms[1];
+  }
   return forms[2];
 }

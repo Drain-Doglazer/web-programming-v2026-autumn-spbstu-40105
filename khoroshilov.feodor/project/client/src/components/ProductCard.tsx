@@ -1,9 +1,9 @@
-import { useRef } from 'react';
-import type { Product } from '../types';
-import { formatPrice } from '../utils/format';
-import { CartControls } from './CartControls';
-import { ProductBadges } from './ProductBadges';
-import { RatingStars } from './RatingStars';
+import {useRef} from 'react';
+import type {Product} from '../types';
+import {formatPrice} from '../utils/format';
+import {CartControls} from './CartControls';
+import {ProductBadges} from './ProductBadges';
+import {RatingStars} from './RatingStars';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -11,13 +11,13 @@ interface ProductCardProps {
   onOpen: (product: Product, trigger: HTMLElement | null) => void;
 }
 
-export function ProductCard({ product, onOpen }: ProductCardProps) {
+export function ProductCard({product, onOpen}: ProductCardProps) {
   const titleRef = useRef<HTMLButtonElement>(null);
   const open = () => onOpen(product, titleRef.current);
 
   return (
     <article className={styles.card} onClick={open}>
-      <div className={styles.imageWrap}>
+      <div className={styles['image-wrap']}>
         <img
           src={product.image}
           alt={product.name}

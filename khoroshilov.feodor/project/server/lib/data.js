@@ -1,8 +1,11 @@
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import {readFile, rename, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath} from 'node:url';
 
-const dataDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../data');
+const dataDir = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../data',
+);
 
 export class DataError extends Error {
   constructor(message) {

@@ -60,7 +60,7 @@ export interface CatalogFilters {
 }
 
 export interface OrderPayload {
-  items: { productId: string; quantity: number }[];
+  items: {productId: string; quantity: number}[];
   phone: string;
   email?: string;
   deliveryType: DeliveryType;

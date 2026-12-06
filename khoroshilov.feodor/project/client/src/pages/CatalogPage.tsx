@@ -1,20 +1,29 @@
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, PackageSearch } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { FiltersPanel } from '../components/FiltersPanel';
-import { Pagination } from '../components/Pagination';
-import { ProductCard } from '../components/ProductCard';
-import { ProductModal } from '../components/ProductModal';
-import { ErrorView, PageSpinner } from '../components/StatusView';
-import { useProducts } from '../hooks/useProducts';
-import type { CatalogFilters, Product } from '../types';
-import { plural } from '../utils/format';
-import type { CatalogFiltersHint } from '../utils/gadgetMatch';
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  PackageSearch,
+} from 'lucide-react';
+import {useEffect, useMemo, useRef, useState} from 'react';
+import {useLocation, useNavigate} from 'react-router-dom';
+import {FiltersPanel} from '../components/FiltersPanel';
+import {Pagination} from '../components/Pagination';
+import {ProductCard} from '../components/ProductCard';
+import {ProductModal} from '../components/ProductModal';
+import {ErrorView, PageSpinner} from '../components/StatusView';
+import {useProducts} from '../hooks/useProducts';
+import type {CatalogFilters, Product} from '../types';
+import {plural} from '../utils/format';
+import type {CatalogFiltersHint} from '../utils/gadgetMatch';
 import styles from './CatalogPage.module.css';
 
 const PAGE_SIZE = 6;
 
-const EMPTY_FILTERS: CatalogFilters = { priceFrom: '', priceTo: '', categories: [], colors: [] };
+const EMPTY_FILTERS: CatalogFilters = {
+  priceFrom: '',
+  priceTo: '',
+  categories: [],
+  colors: [],
+};
 
 const ALL_CATEGORIES = [
   'Смартфоны',
@@ -42,29 +51,37 @@ type SortField = 'novelty' | 'price' | 'popularity';
 type SortDir = 'asc' | 'desc';
 
 const DIRECTION_LABELS: Record<SortField, Record<SortDir, string>> = {
-  novelty: { asc: 'Сначала старые', desc: 'Сначала новые' },
-  price: { asc: 'Сначала дешевле', desc: 'Сначала дороже' },
-  popularity: { asc: 'Менее популярные', desc: 'Более популярные' },
+  novelty: {asc: 'Сначала старые', desc: 'Сначала новые'},
+  price: {asc: 'Сначала дешевле', desc: 'Сначала дороже'},
+  popularity: {asc: 'Менее популярные', desc: 'Более популярные'},
 };
 
 function applyFilters(products: Product[], filters: CatalogFilters): Product[] {
-  const from = filters.priceFrom.trim() === '' ? null : Number(filters.priceFrom);
+  const from =
+    filters.priceFrom.trim() === '' ? null : Number(filters.priceFrom);
   const to = filters.priceTo.trim() === '' ? null : Number(filters.priceTo);
   return products.filter((product) => {
-    if (filters.categories.length > 0 && !filters.categories.includes(product.category)) {
+    if (
+      filters.categories.length > 0 &&
+      !filters.categories.includes(product.category)
+    ) {
       return false;
     }
     if (filters.colors.length > 0 && !filters.colors.includes(product.color)) {
       return false;
     }
-    if (from !== null && product.price < from) return false;
-    if (to !== null && product.price > to) return false;
+    if (from !== null && product.price < from) {
+      return false;
+    }
+    if (to !== null && product.price > to) {
+      return false;
+    }
     return true;
   });
 }
 
 export function CatalogPage() {
-  const { products, loading, error, retry } = useProducts();
+  const {products, loading, error, retry} = useProducts();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -85,10 +102,16 @@ export function CatalogPage() {
 
   // Одноразово применяем фильтры, переданные из Gadget Match
   useEffect(() => {
-    if (matchHandled.current) return;
+    if (matchHandled.current) {
+      return;
+    }
     matchHandled.current = true;
-    const state = location.state as { catalogFilters?: CatalogFiltersHint } | null;
-    if (!state?.catalogFilters) return;
+    const state = location.state as {
+      catalogFilters?: CatalogFiltersHint;
+    } | null;
+    if (!state?.catalogFilters) {
+      return;
+    }
     const next: CatalogFilters = {
       priceFrom: state.catalogFilters.priceFrom,
       priceTo: state.catalogFilters.priceTo,
@@ -98,7 +121,7 @@ export function CatalogPage() {
     setDraft(next);
     setApplied(next);
     setPage(1);
-    navigate('.', { replace: true, state: null });
+    navigate('.', {replace: true, state: null});
   }, [location.state, navigate]);
 
   const filtered = useMemo(
@@ -111,10 +134,16 @@ export function CatalogPage() {
     const dir = sortDir === 'asc' ? 1 : -1;
     list.sort((a, b) => {
       let cmp: number;
-      if (sortField === 'price') cmp = a.price - b.price;
-      else if (sortField === 'popularity') cmp = a.popularity - b.popularity;
-      else cmp = a.createdAt.localeCompare(b.createdAt);
-      if (cmp === 0) cmp = b.popularity - a.popularity;
+      if (sortField === 'price') {
+        cmp = a.price - b.price;
+      } else if (sortField === 'popularity') {
+        cmp = a.popularity - b.popularity;
+      } else {
+        cmp = a.createdAt.localeCompare(b.createdAt);
+      }
+      if (cmp === 0) {
+        cmp = b.popularity - a.popularity;
+      }
       return cmp * dir;
     });
     return list;
@@ -127,7 +156,9 @@ export function CatalogPage() {
   );
 
   useEffect(() => {
-    if (totalPages > 0 && page > totalPages) setPage(totalPages);
+    if (totalPages > 0 && page > totalPages) {
+      setPage(totalPages);
+    }
   }, [page, totalPages]);
 
   const firstPageRender = useRef(true);
@@ -143,7 +174,7 @@ export function CatalogPage() {
     const present = new Set((products ?? []).map((p) => p.color));
     return Object.keys(COLOR_HEX)
       .filter((name) => present.has(name))
-      .map((name) => ({ name, hex: COLOR_HEX[name] }));
+      .map((name) => ({name, hex: COLOR_HEX[name]}));
   }, [products]);
 
   const handleApply = () => {
@@ -204,15 +235,17 @@ export function CatalogPage() {
         <div className={styles.layout}>
           <div className={styles.content}>
             <div className={styles.toolbar}>
-              <div className={styles.sortField}>
-                <label className={styles.sortLabel} htmlFor="sort-select">
+              <div className={styles['sort-field']}>
+                <label className={styles['sort-label']} htmlFor="sort-select">
                   Сортировка
                 </label>
                 <select
                   id="sort-select"
-                  className={`input ${styles.sortSelect}`}
+                  className={`input ${styles['sort-select']}`}
                   value={sortField}
-                  onChange={(event) => changeSortField(event.target.value as SortField)}
+                  onChange={(event) =>
+                    changeSortField(event.target.value as SortField)
+                  }
                 >
                   <option value="novelty">по новизне</option>
                   <option value="price">по цене</option>
@@ -221,7 +254,7 @@ export function CatalogPage() {
               </div>
               <button
                 type="button"
-                className={styles.dirButton}
+                className={styles['dir-button']}
                 onClick={toggleSortDir}
                 aria-label={`Изменить направление сортировки: ${DIRECTION_LABELS[sortField][sortDir]}`}
               >
@@ -236,21 +269,39 @@ export function CatalogPage() {
 
             {pageItems.length === 0 ? (
               <div className={styles.empty}>
-                <PackageSearch size={44} aria-hidden="true" className={styles.emptyIcon} />
-                <p className={styles.emptyText}>Товары по вашему запросу не найдены</p>
-                <button type="button" className="btn btn--secondary" onClick={handleReset}>
+                <PackageSearch
+                  size={44}
+                  aria-hidden="true"
+                  className={styles['empty-icon']}
+                />
+                <p className={styles['empty-text']}>
+                  Товары по вашему запросу не найдены
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={handleReset}
+                >
                   Сбросить фильтры
                 </button>
               </div>
             ) : (
               <div className={styles.grid}>
                 {pageItems.map((product) => (
-                  <ProductCard key={product.id} product={product} onOpen={openProduct} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onOpen={openProduct}
+                  />
                 ))}
               </div>
             )}
 
-            <Pagination page={page} totalPages={totalPages} onChange={setPage} />
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              onChange={setPage}
+            />
           </div>
 
           <FiltersPanel

@@ -10,53 +10,53 @@
   padding: 36px 40px;
   border-radius: 20px;
   background-color: var(--color-accent);
-  box-shadow: 0 12px 32px rgba(49, 87, 213, 0.28);
-  color: #ffffff;
+  box-shadow: 0 12px 32px rgb(49 87 213 / 0.28);
+  color: #fff;
 }
 
-.promoText {
+.promo-text {
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: flex-start;
 }
 
-.promoBadge {
+.promo-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background-color: rgb(255 255 255 / 0.16);
+  color: #fff;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
-.promoTitle {
+.promo-title {
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.promoSubtitle {
-  color: rgba(255, 255, 255, 0.86);
+.promo-subtitle {
+  color: rgb(255 255 255 / 0.86);
   font-size: 16px;
 }
 
-.promoButton {
+.promo-button {
   flex-shrink: 0;
-  background-color: #ffffff;
+  background-color: #fff;
   color: var(--color-accent);
   font-weight: 600;
 }
 
-.promoButton:hover:not(:disabled) {
+.promo-button:hover:not(:disabled) {
   background-color: #e7ecfa;
 }
 
-.promoButton:active:not(:disabled) {
+.promo-button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
@@ -67,20 +67,20 @@
   gap: 20px;
 }
 
-.wizard .promoBadge {
+.wizard .promo-badge {
   align-self: flex-start;
   background-color: var(--color-accent-soft);
   color: var(--color-accent);
 }
 
-.wizardHead {
+.wizard-head {
   display: flex;
   flex-direction: column;
   gap: 12px;
   align-items: flex-start;
 }
 
-.wizardTitle {
+.wizard-title {
   padding-right: 40px;
   font-size: 24px;
   font-weight: 600;
@@ -94,14 +94,14 @@
   gap: 14px;
 }
 
-.progressLabel {
+.progress-label {
   color: var(--color-text-secondary);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
 
-.progressBar {
+.progress-bar {
   height: 8px;
   flex: 1;
   overflow: hidden;
@@ -109,14 +109,14 @@
   background-color: var(--color-border);
 }
 
-.progressFill {
+.progress-fill {
   height: 100%;
   border-radius: 999px;
   background-color: var(--color-accent);
   transition: width 0.3s ease;
 }
 
-.stepBody {
+.step-body {
   display: flex;
   min-height: 340px;
   flex-direction: column;
@@ -157,6 +157,11 @@
     transform 0.1s ease;
 }
 
+.option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
 .option:hover:not(:disabled) {
   border-color: var(--color-accent);
   background-color: var(--color-accent-soft);
@@ -167,22 +172,17 @@
   transform: scale(0.99);
 }
 
-.option:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-
-.optionSelected {
+.option-selected {
   border-color: var(--color-accent);
   background-color: var(--color-accent-soft);
   color: var(--color-accent);
 }
 
-.optionArrow {
+.option-arrow {
   color: var(--color-border-strong);
 }
 
-.backButton {
+.back-button {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -200,7 +200,7 @@
     color 0.15s ease;
 }
 
-.backButton:hover {
+.back-button:hover {
   background-color: var(--color-accent-soft);
   color: var(--color-accent);
 }
@@ -214,13 +214,13 @@
   font-size: 14px;
 }
 
-.resultList {
+.result-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.resultCard {
+.result-card {
   display: grid;
   grid-template-columns: 132px minmax(0, 1fr);
   gap: 16px;
@@ -230,39 +230,39 @@
   background-color: var(--color-surface);
 }
 
-.resultImage {
+.result-image {
   width: 132px;
   height: 99px;
   border-radius: 10px;
   object-fit: cover;
 }
 
-.resultInfo {
+.result-info {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 6px;
 }
 
-.resultTop {
+.result-top {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
 }
 
-.resultName {
+.result-name {
   font-size: 16px;
   font-weight: 600;
   outline: none;
 }
 
-.resultWhy {
+.result-why {
   color: var(--color-text-secondary);
   font-size: 14px;
 }
 
-.resultBottom {
+.result-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -271,20 +271,20 @@
   padding-top: 6px;
 }
 
-.resultPrice {
+.result-price {
   font-size: 17px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.resultButtons {
+.result-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 4px;
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .promo {
     flex-direction: column;
     align-items: flex-start;

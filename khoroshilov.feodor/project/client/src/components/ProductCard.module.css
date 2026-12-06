@@ -20,7 +20,7 @@
   transform: translateY(-2px);
 }
 
-.imageWrap {
+.image-wrap {
   position: relative;
   overflow: hidden;
 }

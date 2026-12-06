@@ -1,8 +1,8 @@
 // Генерирует локальные SVG-иллюстрации товаров в client/public/images/products/.
 // Запуск: npm run generate:images (из корня gadget-hub).
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const productsPath = path.join(root, 'server/data/products.json');
@@ -158,9 +158,15 @@ function keyboard(c) {
       );
     }
   }
-  keys.push('  <rect x="216" y="276" width="168" height="20" rx="4" fill="#EDF0F6"/>');
-  keys.push('  <rect x="154" y="276" width="52" height="20" rx="4" fill="#EDF0F6"/>');
-  keys.push('  <rect x="394" y="276" width="52" height="20" rx="4" fill="#EDF0F6"/>');
+  keys.push(
+    '  <rect x="216" y="276" width="168" height="20" rx="4" fill="#EDF0F6"/>',
+  );
+  keys.push(
+    '  <rect x="154" y="276" width="52" height="20" rx="4" fill="#EDF0F6"/>',
+  );
+  keys.push(
+    '  <rect x="394" y="276" width="52" height="20" rx="4" fill="#EDF0F6"/>',
+  );
   return `  <rect x="140" y="168" width="320" height="140" rx="14" fill="${c}" stroke="${dark(c)}" stroke-width="3"/>
 ${keys.join('\n')}`;
 }
@@ -245,16 +251,22 @@ const ART_BY_CATEGORY = {
 };
 
 const products = JSON.parse(await readFile(productsPath, 'utf8'));
-await mkdir(outDir, { recursive: true });
+await mkdir(outDir, {recursive: true});
 
 for (const product of products) {
   const art = ART_BY_ID[product.id] ?? ART_BY_CATEGORY[product.category];
   const drawer = DRAWERS[art];
-  if (!drawer) throw new Error(`Нет рисунка для ${product.id} (${art})`);
+  if (!drawer) {
+    throw new Error(`Нет рисунка для ${product.id} (${art})`);
+  }
   const color = COLORS[product.color];
-  if (!color) throw new Error(`Нет цвета «${product.color}» для ${product.id}`);
+  if (!color) {
+    throw new Error(`Нет цвета «${product.color}» для ${product.id}`);
+  }
   const svg = svgWrap(drawer(color));
   await writeFile(path.join(outDir, `${product.id}.svg`), svg, 'utf8');
 }
 
-console.log(`Сгенерировано изображений: ${products.length} → ${path.relative(root, outDir)}`);
+console.warn(
+  `Сгенерировано изображений: ${products.length} → ${path.relative(root, outDir)}`,
+);

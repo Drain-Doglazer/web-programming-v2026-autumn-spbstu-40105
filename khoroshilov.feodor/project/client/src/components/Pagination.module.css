@@ -5,7 +5,7 @@
   gap: 6px;
 }
 
-.pageButton {
+.page-button {
   display: grid;
   min-width: 40px;
   height: 40px;
@@ -24,20 +24,20 @@
     background-color 0.15s ease;
 }
 
-.pageButton:hover:not(:disabled):not(.current) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.pageButton:disabled {
+.page-button:disabled {
   color: var(--color-border-strong);
   cursor: not-allowed;
+}
+
+.page-button:hover:not(:disabled, .current) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .current {
   border-color: var(--color-accent);
   background-color: var(--color-accent);
-  color: #ffffff;
+  color: #fff;
   cursor: default;
 }
 

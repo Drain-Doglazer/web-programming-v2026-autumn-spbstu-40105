@@ -1,7 +1,7 @@
-import { Router } from 'express';
-import { readJson, withWriteLock, writeJsonAtomic } from '../lib/data.js';
+import {Router as createRouter} from 'express';
+import {readJson, withWriteLock, writeJsonAtomic} from '../lib/data.js';
 
-export const ordersRouter = Router();
+export const ordersRouter = createRouter();
 
 const PHONE_RE = /^\+?[0-9\s\-()]{6,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -9,7 +9,7 @@ const MAX_QUANTITY = 99;
 
 ordersRouter.use((req, res, next) => {
   if (!req.session.userId) {
-    res.status(401).json({ message: 'Требуется авторизация' });
+    res.status(401).json({message: 'Требуется авторизация'});
     return;
   }
   next();
@@ -20,7 +20,10 @@ ordersRouter.get('/', async (req, res, next) => {
     const orders = await readJson('orders.json');
     const own = orders
       .filter((order) => order.userId === req.session.userId)
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
     res.json(own);
   } catch (err) {
     next(err);
@@ -37,7 +40,8 @@ function validatePayload(body) {
   if (!body || typeof body !== 'object') {
     throw validationError('Некорректные данные заказа');
   }
-  const { items, phone, email, deliveryType, address, paymentMethod, packaging } = body;
+  const {items, phone, email, deliveryType, address, paymentMethod, packaging} =
+    body;
 
   if (!Array.isArray(items) || items.length === 0) {
     throw validationError('Заказ пуст: добавьте хотя бы один товар');
@@ -46,8 +50,14 @@ function validatePayload(body) {
     if (!item || typeof item.productId !== 'string') {
       throw validationError('Некорректный товар в заказе');
     }
-    if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY) {
-      throw validationError('Количество товара должно быть целым числом от 1 до 99');
+    if (
+      !Number.isInteger(item.quantity) ||
+      item.quantity < 1 ||
+      item.quantity > MAX_QUANTITY
+    ) {
+      throw validationError(
+        'Количество товара должно быть целым числом от 1 до 99',
+      );
     }
   }
 
@@ -62,7 +72,10 @@ function validatePayload(body) {
   if (deliveryType !== 'pickup' && deliveryType !== 'delivery') {
     throw validationError('Выберите способ получения заказа');
   }
-  if (deliveryType === 'delivery' && (typeof address !== 'string' || !address.trim())) {
+  if (
+    deliveryType === 'delivery' &&
+    (typeof address !== 'string' || !address.trim())
+  ) {
     throw validationError('Укажите адрес доставки');
   }
   if (paymentMethod !== 'card' && paymentMethod !== 'cash') {
@@ -101,7 +114,8 @@ ordersRouter.post('/', async (req, res, next) => {
 
     const order = await withWriteLock(async () => {
       const orders = await readJson('orders.json');
-      const nextNumber = orders.reduce((max, o) => Math.max(max, o.number ?? 0), 1000) + 1;
+      const nextNumber =
+        orders.reduce((max, o) => Math.max(max, o.number ?? 0), 1000) + 1;
       const created = {
         id: `GH-${nextNumber}`,
         number: nextNumber,

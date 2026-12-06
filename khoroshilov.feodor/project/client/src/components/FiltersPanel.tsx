@@ -1,4 +1,4 @@
-import type { CatalogFilters } from '../types';
+import type {CatalogFilters} from '../types';
 import styles from './FiltersPanel.module.css';
 
 interface ColorOption {
@@ -29,7 +29,9 @@ export function FiltersPanel({
     const list = draft[key];
     onChange({
       ...draft,
-      [key]: list.includes(value) ? list.filter((item) => item !== value) : [...list, value],
+      [key]: list.includes(value)
+        ? list.filter((item) => item !== value)
+        : [...list, value],
     });
   };
 
@@ -38,10 +40,14 @@ export function FiltersPanel({
       <h2 className={styles.title}>Фильтры</h2>
 
       <div className={styles.group}>
-        <span className={styles.groupLabel} id="price-filter-label">
+        <span className={styles['group-label']} id="price-filter-label">
           Цена, ₽
         </span>
-        <div className={styles.priceRow} role="group" aria-labelledby="price-filter-label">
+        <div
+          className={styles['price-row']}
+          role="group"
+          aria-labelledby="price-filter-label"
+        >
           <input
             className="input"
             type="number"
@@ -49,10 +55,12 @@ export function FiltersPanel({
             step={500}
             placeholder="от"
             value={draft.priceFrom}
-            onChange={(event) => onChange({ ...draft, priceFrom: event.target.value })}
+            onChange={(event) =>
+              onChange({...draft, priceFrom: event.target.value})
+            }
             aria-label="Цена от"
           />
-          <span className={styles.priceDash} aria-hidden="true">
+          <span className={styles['price-dash']} aria-hidden="true">
             —
           </span>
           <input
@@ -62,7 +70,9 @@ export function FiltersPanel({
             step={500}
             placeholder="до"
             value={draft.priceTo}
-            onChange={(event) => onChange({ ...draft, priceTo: event.target.value })}
+            onChange={(event) =>
+              onChange({...draft, priceTo: event.target.value})
+            }
             aria-label="Цена до"
           />
         </div>
@@ -74,10 +84,10 @@ export function FiltersPanel({
       </div>
 
       <fieldset className={styles.group}>
-        <legend className={styles.groupLabel}>Тип товара</legend>
-        <div className={styles.checkList}>
+        <legend className={styles['group-label']}>Тип товара</legend>
+        <div className={styles['check-list']}>
           {categories.map((category) => (
-            <label key={category} className={styles.checkRow}>
+            <label key={category} className={styles['check-row']}>
               <input
                 type="checkbox"
                 checked={draft.categories.includes(category)}
@@ -87,14 +97,16 @@ export function FiltersPanel({
             </label>
           ))}
         </div>
-        <p className={styles.hint}>Если ничего не выбрано — показываются все товары</p>
+        <p className={styles.hint}>
+          Если ничего не выбрано — показываются все товары
+        </p>
       </fieldset>
 
       <fieldset className={styles.group}>
-        <legend className={styles.groupLabel}>Цвет</legend>
-        <div className={styles.checkList}>
+        <legend className={styles['group-label']}>Цвет</legend>
+        <div className={styles['check-list']}>
           {colors.map((color) => (
-            <label key={color.name} className={styles.checkRow}>
+            <label key={color.name} className={styles['check-row']}>
               <input
                 type="checkbox"
                 checked={draft.colors.includes(color.name)}
@@ -102,7 +114,7 @@ export function FiltersPanel({
               />
               <span
                 className={styles.swatch}
-                style={{ backgroundColor: color.hex }}
+                style={{backgroundColor: color.hex}}
                 aria-hidden="true"
               />
               <span>{color.name}</span>
@@ -112,10 +124,10 @@ export function FiltersPanel({
       </fieldset>
 
       <div className={styles.buttons}>
-        <button type="button" className="btn btn--primary" onClick={onApply}>
+        <button type="button" className="btn btn-primary" onClick={onApply}>
           Показать
         </button>
-        <button type="button" className="btn btn--secondary" onClick={onReset}>
+        <button type="button" className="btn btn-secondary" onClick={onReset}>
           Сбросить
         </button>
       </div>

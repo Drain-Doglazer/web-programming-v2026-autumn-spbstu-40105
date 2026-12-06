@@ -1,4 +1,4 @@
-.addButton {
+.add-button {
   white-space: nowrap;
 }
 
@@ -12,7 +12,7 @@
   background-color: var(--color-surface);
 }
 
-.stepButton {
+.step-button {
   display: grid;
   width: 32px;
   height: 32px;
@@ -28,17 +28,17 @@
     color 0.15s ease;
 }
 
-.stepButton:hover:not(:disabled) {
+.step-button:disabled {
+  color: var(--color-border-strong);
+  cursor: not-allowed;
+}
+
+.step-button:hover:not(:disabled) {
   background-color: var(--color-accent-soft);
 }
 
-.stepButton:active:not(:disabled) {
-  background-color: rgba(49, 87, 213, 0.16);
-}
-
-.stepButton:disabled {
-  color: var(--color-border-strong);
-  cursor: not-allowed;
+.step-button:active:not(:disabled) {
+  background-color: rgb(49 87 213 / 0.16);
 }
 
 .value {

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api, ApiError } from '../api';
-import type { Product } from '../types';
+import {useCallback, useEffect, useState} from 'react';
+import {api, ApiError} from '../api';
+import type {Product} from '../types';
 
 interface ProductsState {
   products: Product[] | null;
@@ -22,14 +22,22 @@ export function useProducts(): ProductsState {
     api
       .goods()
       .then((data) => {
-        if (!cancelled) setProducts(data);
+        if (!cancelled) {
+          setProducts(data);
+        }
       })
       .catch((err: unknown) => {
-        if (cancelled) return;
-        setError(err instanceof ApiError ? err.message : 'Не удалось загрузить товары');
+        if (cancelled) {
+          return;
+        }
+        setError(
+          err instanceof ApiError ? err.message : 'Не удалось загрузить товары',
+        );
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
     return () => {
       cancelled = true;
@@ -38,5 +46,5 @@ export function useProducts(): ProductsState {
 
   const retry = useCallback(() => setReloadKey((key) => key + 1), []);
 
-  return { products, loading, error, retry };
+  return {products, loading, error, retry};
 }

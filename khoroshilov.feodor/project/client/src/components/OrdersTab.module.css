@@ -10,11 +10,11 @@
   text-align: center;
 }
 
-.emptyIcon {
+.empty-icon {
   color: var(--color-text-secondary);
 }
 
-.emptyText {
+.empty-text {
   color: var(--color-text-secondary);
   font-size: 16px;
 }
@@ -39,7 +39,7 @@
   box-shadow: var(--shadow-card);
 }
 
-.cardHead {
+.card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -47,12 +47,12 @@
   gap: 12px;
 }
 
-.orderId {
+.order-id {
   font-size: 17px;
   font-weight: 600;
 }
 
-.orderDate {
+.order-date {
   color: var(--color-text-secondary);
   font-size: 14px;
 }
@@ -74,16 +74,16 @@
   font-size: 14px;
 }
 
-.itemName {
+.item-name {
   color: var(--color-text);
 }
 
-.itemQty {
+.item-qty {
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
 
-.cardFoot {
+.card-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;

@@ -1,7 +1,7 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { Product } from '../types';
-import { ProductCard } from './ProductCard';
+import {ChevronLeft, ChevronRight} from 'lucide-react';
+import {useLayoutEffect, useRef, useState} from 'react';
+import type {Product} from '../types';
+import {ProductCard} from './ProductCard';
 import styles from './Carousel.module.css';
 
 const GAP = 24;
@@ -12,9 +12,9 @@ interface CarouselProps {
   onOpen: (product: Product, trigger: HTMLElement | null) => void;
 }
 
-export function Carousel({ title, products, onOpen }: CarouselProps) {
+export function Carousel({title, products, onOpen}: CarouselProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [metrics, setMetrics] = useState({ visible: 4, step: 0 });
+  const [metrics, setMetrics] = useState({visible: 4, step: 0});
   const [offset, setOffset] = useState(0);
   const [withTransition, setWithTransition] = useState(true);
 
@@ -23,11 +23,13 @@ export function Carousel({ title, products, onOpen }: CarouselProps) {
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
-    if (!viewport) return;
+    if (!viewport) {
+      return;
+    }
     const measure = () => {
       const width = viewport.clientWidth;
       const visible = width >= 1000 ? 4 : width >= 620 ? 3 : 2;
-      setMetrics({ visible, step: (width + GAP) / visible });
+      setMetrics({visible, step: (width + GAP) / visible});
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -67,7 +69,9 @@ export function Carousel({ title, products, onOpen }: CarouselProps) {
     }
   };
 
-  if (count === 0) return null;
+  if (count === 0) {
+    return null;
+  }
 
   const items = loop ? [...products, ...products] : products;
   const itemWidth = metrics.step > 0 ? metrics.step - GAP : 0;
@@ -113,7 +117,7 @@ export function Carousel({ title, products, onOpen }: CarouselProps) {
               <div
                 key={`${product.id}-${itemIndex}`}
                 className={styles.item}
-                style={{ width: itemWidth || undefined }}
+                style={{width: itemWidth || undefined}}
                 aria-hidden={isClone || undefined}
                 ref={
                   isClone

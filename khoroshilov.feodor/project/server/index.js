@@ -2,10 +2,10 @@ import express from 'express';
 import session from 'express-session';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { authRouter } from './routes/auth.js';
-import { goodsRouter } from './routes/goods.js';
-import { ordersRouter } from './routes/orders.js';
+import {fileURLToPath} from 'node:url';
+import {authRouter} from './routes/auth.js';
+import {goodsRouter} from './routes/goods.js';
+import {ordersRouter} from './routes/orders.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -33,7 +33,7 @@ app.use('/api/goods', goodsRouter);
 app.use('/api/orders', ordersRouter);
 
 app.use('/api', (req, res) => {
-  res.status(404).json({ message: 'Такого метода API не существует' });
+  res.status(404).json({message: 'Такого метода API не существует'});
 });
 
 if (process.env.NODE_ENV === 'production') {
@@ -44,7 +44,9 @@ if (process.env.NODE_ENV === 'production') {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
-    console.warn('[server] client/dist не найден. Выполните npm run build перед npm start.');
+    console.warn(
+      '[server] client/dist не найден. Выполните npm run build перед npm start.',
+    );
   }
 }
 
@@ -58,10 +60,13 @@ app.use((err, req, res, next) => {
     console.error('[server] Ошибка:', err);
   }
   res.status(status).json({
-    message: status >= 500 ? 'Внутренняя ошибка сервера. Попробуйте позже.' : err.message,
+    message:
+      status >= 500
+        ? 'Внутренняя ошибка сервера. Попробуйте позже.'
+        : err.message,
   });
 });
 
 app.listen(PORT, () => {
-  console.log(`[server] API слушает http://localhost:${PORT}`);
+  console.warn(`[server] API слушает http://localhost:${PORT}`);
 });

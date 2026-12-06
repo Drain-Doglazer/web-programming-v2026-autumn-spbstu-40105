@@ -1,5 +1,5 @@
-import { Minus, Plus, ShoppingCart } from 'lucide-react';
-import { MAX_ITEM_QUANTITY, useCart } from '../context/CartContext';
+import {Minus, Plus, ShoppingCart} from 'lucide-react';
+import {MAX_ITEM_QUANTITY, useCart} from '../context/CartContext';
 import styles from './CartControls.module.css';
 
 export function CartControls({
@@ -9,22 +9,21 @@ export function CartControls({
   productId: string;
   small?: boolean;
 }) {
-  const { quantityOf, add, setQuantity } = useCart();
+  const {quantityOf, add, setQuantity} = useCart();
   const quantity = quantityOf(productId);
 
   if (quantity === 0) {
     return (
       <button
         type="button"
-        className={`btn btn--primary ${small ? 'btn--sm' : ''} ${styles.addButton}`}
+        className={`btn btn-primary ${small ? 'btn-sm' : ''} ${styles['add-button']}`}
         onClick={(event) => {
           event.stopPropagation();
           add(productId);
         }}
         aria-label="Добавить в корзину"
       >
-        <ShoppingCart size={18} aria-hidden="true" />
-        В корзину
+        <ShoppingCart size={18} aria-hidden="true" />В корзину
       </button>
     );
   }
@@ -38,7 +37,7 @@ export function CartControls({
     >
       <button
         type="button"
-        className={styles.stepButton}
+        className={styles['step-button']}
         onClick={() => setQuantity(productId, quantity - 1)}
         aria-label="Уменьшить количество"
       >
@@ -49,7 +48,7 @@ export function CartControls({
       </span>
       <button
         type="button"
-        className={styles.stepButton}
+        className={styles['step-button']}
         onClick={() => setQuantity(productId, quantity + 1)}
         disabled={quantity >= MAX_ITEM_QUANTITY}
         aria-label="Увеличить количество"

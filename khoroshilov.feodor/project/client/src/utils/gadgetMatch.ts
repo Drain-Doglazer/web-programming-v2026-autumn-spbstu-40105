@@ -1,5 +1,5 @@
-import type { Product } from '../types';
-import { formatRating } from './format';
+import type {Product} from '../types';
+import {formatRating} from './format';
 
 export type Purpose = 'work' | 'gaming' | 'music' | 'sport' | 'universal';
 export type Budget = 'b1' | 'b2' | 'b3' | 'b4' | 'any';
@@ -29,27 +29,27 @@ export interface MatchOutput {
   catalogFilters: CatalogFiltersHint;
 }
 
-export const PURPOSE_OPTIONS: { value: Purpose; label: string }[] = [
-  { value: 'work', label: 'Для работы и учёбы' },
-  { value: 'gaming', label: 'Для игр' },
-  { value: 'music', label: 'Для музыки' },
-  { value: 'sport', label: 'Для спорта' },
-  { value: 'universal', label: 'Универсальный вариант' },
+export const PURPOSE_OPTIONS: {value: Purpose; label: string}[] = [
+  {value: 'work', label: 'Для работы и учёбы'},
+  {value: 'gaming', label: 'Для игр'},
+  {value: 'music', label: 'Для музыки'},
+  {value: 'sport', label: 'Для спорта'},
+  {value: 'universal', label: 'Универсальный вариант'},
 ];
 
-export const BUDGET_OPTIONS: { value: Budget; label: string }[] = [
-  { value: 'b1', label: 'До 30 000 ₽' },
-  { value: 'b2', label: '30 000–80 000 ₽' },
-  { value: 'b3', label: '80 000–150 000 ₽' },
-  { value: 'b4', label: 'Больше 150 000 ₽' },
-  { value: 'any', label: 'Бюджет не важен' },
+export const BUDGET_OPTIONS: {value: Budget; label: string}[] = [
+  {value: 'b1', label: 'До 30 000 ₽'},
+  {value: 'b2', label: '30 000–80 000 ₽'},
+  {value: 'b3', label: '80 000–150 000 ₽'},
+  {value: 'b4', label: 'Больше 150 000 ₽'},
+  {value: 'any', label: 'Бюджет не важен'},
 ];
 
-export const PRIORITY_OPTIONS: { value: Priority; label: string }[] = [
-  { value: 'price', label: 'Более низкая цена' },
-  { value: 'rating', label: 'Высокий рейтинг' },
-  { value: 'popularity', label: 'Популярность' },
-  { value: 'novelty', label: 'Новизна' },
+export const PRIORITY_OPTIONS: {value: Priority; label: string}[] = [
+  {value: 'price', label: 'Более низкая цена'},
+  {value: 'rating', label: 'Высокий рейтинг'},
+  {value: 'popularity', label: 'Популярность'},
+  {value: 'novelty', label: 'Новизна'},
 ];
 
 const PURPOSE_TAGS: Record<Purpose, string[]> = {
@@ -68,20 +68,20 @@ const PURPOSE_CATEGORIES: Record<Purpose, string[]> = {
   universal: [],
 };
 
-const BUDGET_RANGE: Record<Budget, { min: number; max: number | null }> = {
-  b1: { min: 0, max: 30000 },
-  b2: { min: 30000, max: 80000 },
-  b3: { min: 80000, max: 150000 },
-  b4: { min: 150000, max: null },
-  any: { min: 0, max: null },
+const BUDGET_RANGE: Record<Budget, {min: number; max: number | null}> = {
+  b1: {min: 0, max: 30000},
+  b2: {min: 30000, max: 80000},
+  b3: {min: 80000, max: 150000},
+  b4: {min: 150000, max: null},
+  any: {min: 0, max: null},
 };
 
-const BUDGET_FILTERS: Record<Budget, { priceFrom: string; priceTo: string }> = {
-  b1: { priceFrom: '', priceTo: '30000' },
-  b2: { priceFrom: '30000', priceTo: '80000' },
-  b3: { priceFrom: '80000', priceTo: '150000' },
-  b4: { priceFrom: '150000', priceTo: '' },
-  any: { priceFrom: '', priceTo: '' },
+const BUDGET_FILTERS: Record<Budget, {priceFrom: string; priceTo: string}> = {
+  b1: {priceFrom: '', priceTo: '30000'},
+  b2: {priceFrom: '30000', priceTo: '80000'},
+  b3: {priceFrom: '80000', priceTo: '150000'},
+  b4: {priceFrom: '150000', priceTo: ''},
+  any: {priceFrom: '', priceTo: ''},
 };
 
 const PURPOSE_PHRASES: Record<Purpose, string> = {
@@ -93,8 +93,10 @@ const PURPOSE_PHRASES: Record<Purpose, string> = {
 };
 
 function inBudget(product: Product, budget: Budget): boolean {
-  const { min, max } = BUDGET_RANGE[budget];
-  if (min > 0 && product.price <= min) return false;
+  const {min, max} = BUDGET_RANGE[budget];
+  if (min > 0 && product.price <= min) {
+    return false;
+  }
   return max === null || product.price <= max;
 }
 
@@ -106,9 +108,13 @@ function tagScore(product: Product, purpose: Purpose): number {
   const wanted = PURPOSE_TAGS[purpose];
   let score = 0;
   for (const tag of wanted) {
-    if (product.tags.includes(tag)) score += 10;
+    if (product.tags.includes(tag)) {
+      score += 10;
+    }
   }
-  if (purpose !== 'universal' && product.tags.includes('универсальный')) score += 4;
+  if (purpose !== 'universal' && product.tags.includes('универсальный')) {
+    score += 4;
+  }
   return score;
 }
 
@@ -127,15 +133,24 @@ function priorityScore(
     case 'popularity':
       return maxPopularity > 0 ? (product.popularity / maxPopularity) * 6 : 0;
     case 'novelty': {
-      if (product.isNew) return 6;
-      const ageDays = (now - new Date(product.createdAt).getTime()) / 86_400_000;
+      if (product.isNew) {
+        return 6;
+      }
+      const ageDays =
+        (now - new Date(product.createdAt).getTime()) / 86_400_000;
       return Math.max(0, 1 - ageDays / 730) * 4;
     }
   }
 }
 
-function buildExplanation(product: Product, answers: MatchAnswers, budgetFit: boolean): string {
-  const hasPurpose = PURPOSE_TAGS[answers.purpose].some((tag) => product.tags.includes(tag));
+function buildExplanation(
+  product: Product,
+  answers: MatchAnswers,
+  budgetFit: boolean,
+): string {
+  const hasPurpose = PURPOSE_TAGS[answers.purpose].some((tag) =>
+    product.tags.includes(tag),
+  );
   const parts: string[] = [];
   parts.push(
     hasPurpose
@@ -144,14 +159,23 @@ function buildExplanation(product: Product, answers: MatchAnswers, budgetFit: bo
   );
   parts.push(`рейтинг ${formatRating(product.rating)}`);
   if (answers.budget !== 'any') {
-    parts.push(budgetFit ? 'укладывается в ваш бюджет' : 'немного выходит за рамки бюджета');
+    parts.push(
+      budgetFit
+        ? 'укладывается в ваш бюджет'
+        : 'немного выходит за рамки бюджета',
+    );
   } else {
-    parts.push(product.isNew ? 'это свежая новинка' : 'проверен временем и покупателями');
+    parts.push(
+      product.isNew ? 'это свежая новинка' : 'проверен временем и покупателями',
+    );
   }
   return `${parts.join(', ')}.`;
 }
 
-export function findMatches(products: Product[], answers: MatchAnswers): MatchOutput {
+export function findMatches(
+  products: Product[],
+  answers: MatchAnswers,
+): MatchOutput {
   const now = Date.now();
   const maxPrice = Math.max(...products.map((p) => p.price), 1);
   const maxPopularity = Math.max(...products.map((p) => p.popularity), 1);
@@ -183,14 +207,19 @@ export function findMatches(products: Product[], answers: MatchAnswers): MatchOu
       exact: hasPurposeTag(product, answers.purpose),
       score: scoreOf(product),
     }));
-    notice = 'В выбранном бюджете товаров не нашлось — показываем ближайшие варианты вне бюджета.';
+    notice =
+      'В выбранном бюджете товаров не нашлось — показываем ближайшие варианты вне бюджета.';
   }
 
   pool.sort((a, b) => b.score - a.score || a.product.price - b.product.price);
 
   const items = pool.slice(0, 3).map((entry) => ({
     product: entry.product,
-    explanation: buildExplanation(entry.product, answers, inBudget(entry.product, answers.budget)),
+    explanation: buildExplanation(
+      entry.product,
+      answers,
+      inBudget(entry.product, answers.budget),
+    ),
   }));
 
   const budgetFilter = BUDGET_FILTERS[answers.budget];
